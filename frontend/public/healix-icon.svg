@@ -1,0 +1,19 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="64" height="64" rx="12" fill="url(#iconGradient)"/>
+  
+  <!-- Heart with cross -->
+  <path d="M32 48 C32 48, 20 38, 20 28 C20 22, 23 19, 27 19 C30 19, 32 21, 32 21 C32 21, 34 19, 37 19 C41 19, 44 22, 44 28 C44 38, 32 48, 32 48 Z" 
+        fill="white"/>
+  
+  <!-- Medical cross -->
+  <rect x="30" y="25" width="4" height="12" fill="url(#iconGradient)" rx="1"/>
+  <rect x="24" y="29" width="16" height="4" fill="url(#iconGradient)" rx="1"/>
+</svg>
