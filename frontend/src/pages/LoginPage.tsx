@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { UserRole } from '@/types/healthcare';
 import { Heart, Mail, Lock, ArrowRight } from 'lucide-react';
@@ -31,6 +31,36 @@ const LoginPage: React.FC = () => {
   const [qualification, setQualification] = useState('');
   const [licenseNumber, setLicenseNumber] = useState('');
   const [consultationFee, setConsultationFee] = useState('');
+
+  // Function to clear all form fields
+  const clearForm = () => {
+    setName('');
+    setEmail('');
+    setPassword('');
+    setPhone('');
+    setAge('');
+    setGender('');
+    setBloodGroup('');
+    setAddress('');
+    setSpecialization('');
+    setDepartment('');
+    setExperience('');
+    setQualification('');
+    setLicenseNumber('');
+    setConsultationFee('');
+    setError('');
+  };
+
+  // Clear form when component mounts (after logout)
+  useEffect(() => {
+    clearForm();
+  }, []);
+
+  // Toggle between login and register with form reset
+  const toggleMode = () => {
+    setIsLogin(!isLogin);
+    clearForm();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,7 +121,11 @@ const LoginPage: React.FC = () => {
       }
 
       if (!success) {
-        setError('Authentication failed. Please check your credentials.');
+        if (isLogin) {
+          setError('Login failed. Please check your email, password, and selected role.');
+        } else {
+          setError('Registration failed. Please try again.');
+        }
       }
     } catch (err) {
       setError('An error occurred. Please try again.');
@@ -107,110 +141,62 @@ const LoginPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left Side - Hero Section with Real Photo Background */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {/* Unsplash Background Image - Medical/Healthcare Theme */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop')",
-          }}
-        >
-          {/* Dark Overlay for better text readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/85 via-purple-800/80 to-blue-900/85"></div>
-        </div>
-        
-        <div className="relative z-10 flex flex-col justify-between w-full p-12 text-white">
-          {/* Top Section - Logo and Branding */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="relative">
-                <Heart className="h-12 w-12 text-white" fill="currentColor" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="h-4 w-4 rounded-full bg-purple-600" />
-                </div>
-              </div>
-              <span className="text-4xl font-bold">Healix</span>
-            </div>
-            <p className="text-sm text-white/90 font-medium">Healthcare Management System</p>
-          </div>
-
-          {/* Middle Section - Main Content */}
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-5xl font-bold mb-4 leading-tight">
-                Excellence in<br />Medical Care
-              </h2>
-              <p className="text-xl text-white/95 max-w-md leading-relaxed">
-                Empowering healthcare professionals and patients with seamless digital solutions
-              </p>
-            </div>
-
-            {/* Feature Stats */}
-            <div className="grid grid-cols-3 gap-6">
-              <div className="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition-all">
-                <div className="text-3xl font-bold mb-1">500+</div>
-                <div className="text-sm text-white/90">Expert Doctors</div>
-              </div>
-              <div className="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition-all">
-                <div className="text-3xl font-bold mb-1">10K+</div>
-                <div className="text-sm text-white/90">Happy Patients</div>
-              </div>
-              <div className="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition-all">
-                <div className="text-3xl font-bold mb-1">24/7</div>
-                <div className="text-sm text-white/90">Support</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Section - Features */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-3 text-white/95">
-              <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">✓</div>
-              <span className="font-medium">Secure & HIPAA Compliant</span>
-            </div>
-            <div className="flex items-center gap-3 text-white/95">
-              <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">✓</div>
-              <span className="font-medium">Easy Appointment Booking</span>
-            </div>
-            <div className="flex items-center gap-3 text-white/95">
-              <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">✓</div>
-              <span className="font-medium">Digital Medical Records</span>
-            </div>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-purple-600 via-purple-500 to-blue-500 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-400/10 rounded-full blur-3xl"></div>
       </div>
 
-      {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
-        
-        <div className="w-full max-w-md">
-          {/* Mobile Logo */}
-          <div className="lg:hidden text-center mb-8">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <div className="relative">
-                <Heart className="h-10 w-10 text-primary" fill="currentColor" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="h-3 w-3 rounded-full bg-background" />
-                </div>
+      {/* Main Content Container */}
+      <div className="relative z-10 w-full max-w-6xl">
+        {/* Header Section */}
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="relative">
+              <Heart className="h-16 w-16 text-white" fill="currentColor" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="h-5 w-5 rounded-full bg-purple-600" />
               </div>
-              <span className="text-3xl font-bold text-foreground">Healix</span>
             </div>
+            <span className="text-5xl font-bold text-white">Healix</span>
           </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Excellence in Medical Care
+          </h1>
+          <p className="text-xl text-white/90 max-w-2xl mx-auto">
+            Empowering healthcare professionals and patients with seamless digital solutions
+          </p>
+        </div>
 
-          {/* Title */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-black mb-2">
-              {isLogin ? 'Welcome back' : 'Create account'}
-            </h1>
-            <p className="text-gray-900 font-medium">
-              {isLogin ? 'Sign in to your account' : 'Register for a new account'}
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div className="bg-white/15 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center hover:bg-white/20 transition-all">
+            <div className="text-4xl font-bold text-white mb-2">500+</div>
+            <div className="text-white/90">Expert Doctors</div>
+          </div>
+          <div className="bg-white/15 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center hover:bg-white/20 transition-all">
+            <div className="text-4xl font-bold text-white mb-2">10K+</div>
+            <div className="text-white/90">Happy Patients</div>
+          </div>
+          <div className="bg-white/15 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center hover:bg-white/20 transition-all">
+            <div className="text-4xl font-bold text-white mb-2">24/7</div>
+            <div className="text-white/90">Support Available</div>
+          </div>
+        </div>
+
+        {/* Login/Register Card */}
+        <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-2xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
+              {isLogin ? 'Welcome Back' : 'Create Account'}
+            </h2>
+            <p className="text-gray-600">
+              {isLogin ? 'Sign in to access your dashboard' : 'Register to get started with Healix'}
             </p>
           </div>
 
-          {/* Main Card */}
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-2xl p-8">
           {/* Role Selector */}
           <div className="grid grid-cols-3 gap-3 mb-6">
             {roles.map((r) => (
@@ -221,18 +207,18 @@ const LoginPage: React.FC = () => {
                 className={`p-4 rounded-xl border-2 text-center transition-all ${
                   role === r.value
                     ? 'border-primary bg-primary/10 shadow-md'
-                    : 'border-gray-400 hover:border-primary/40 hover:bg-gray-50'
+                    : 'border-gray-300 hover:border-primary/40 hover:bg-gray-50'
                 }`}
               >
                 <div className={`font-bold mb-1 ${role === r.value ? 'text-primary' : 'text-black'}`}>
                   {r.label}
                 </div>
-                <div className="text-xs text-gray-800 font-medium">{r.desc}</div>
+                <div className="text-xs text-gray-700 font-medium">{r.desc}</div>
               </button>
             ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off" key={isLogin ? 'login' : 'register'}>
             {!isLogin && (
               <>
                 <div>
@@ -266,7 +252,7 @@ const LoginPage: React.FC = () => {
             <div>
               <Label htmlFor="email" className="text-black font-bold">Email *</Label>
               <div className="relative mt-2">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-800" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-600" />
                 <Input 
                   id="email" 
                   type="email" 
@@ -274,6 +260,7 @@ const LoginPage: React.FC = () => {
                   placeholder="you@example.com" 
                   value={email} 
                   onChange={(e) => setEmail(e.target.value)} 
+                  autoComplete="off"
                   required 
                 />
               </div>
@@ -282,7 +269,7 @@ const LoginPage: React.FC = () => {
             <div>
               <Label htmlFor="password" className="text-black font-bold">Password *</Label>
               <div className="relative mt-2">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-800" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-600" />
                 <Input 
                   id="password" 
                   type="password" 
@@ -290,6 +277,7 @@ const LoginPage: React.FC = () => {
                   placeholder="••••••••" 
                   value={password} 
                   onChange={(e) => setPassword(e.target.value)} 
+                  autoComplete="new-password"
                   required 
                 />
               </div>
@@ -447,10 +435,10 @@ const LoginPage: React.FC = () => {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-900 font-medium">
+            <p className="text-sm text-gray-700 font-medium">
               {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
               <button 
-                onClick={() => { setIsLogin(!isLogin); setError(''); }} 
+                onClick={toggleMode} 
                 className="text-primary font-bold hover:underline" 
                 type="button"
               >
@@ -460,8 +448,8 @@ const LoginPage: React.FC = () => {
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-8 pt-6 border-t border-gray-400">
-            <div className="flex items-center justify-center gap-8 text-sm text-black font-bold">
+          <div className="mt-8 pt-6 border-t border-gray-200">
+            <div className="flex items-center justify-center gap-8 text-sm text-gray-700 font-medium">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                 <span>Secure</span>
@@ -476,7 +464,6 @@ const LoginPage: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
         </div>
       </div>
     </div>

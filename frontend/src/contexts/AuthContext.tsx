@@ -20,7 +20,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return stored && token ? JSON.parse(stored) : null;
   });
 
-  const login = useCallback(async (email: string, password: string, _role: UserRole): Promise<boolean> => {
+  const login = useCallback(async (email: string, password: string, selectedRole: UserRole): Promise<boolean> => {
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
@@ -35,6 +35,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       const data = await response.json();
+      
+      // Validate that the selected role matches the user's actual role
+      if (data.user.role !== selectedRole) {
+        console.error(`Role mismatch: User is ${data.user.role} but tried to login as ${selectedRole}`);
+        alert(`You are registered as ${data.user.role.toUpperCase()}. Please select the correct role to login.`);
+        return false;
+      }
+
       const userData: User = {
         id: data.user.id,
         name: data.user.name,
